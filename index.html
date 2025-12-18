@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Business Insights Chatbot</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #e0e7ff, #f8fafc);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+  }
+
+  .chat-container {
+    width: 420px;
+    height: 560px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .chat-header {
+    background: #4f46e5;
+    color: white;
+    padding: 16px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 16px;
+  }
+
+  .chat-header span {
+    display: block;
+    font-size: 12px;
+    opacity: 0.9;
+  }
+
+  .chat-box {
+    flex: 1;
+    padding: 15px;
+    overflow-y: auto;
+    background: #f8fafc;
+  }
+
+  .message {
+    margin-bottom: 12px;
+    max-width: 80%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .user {
+    background: #4f46e5;
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+  }
+
+  .bot {
+    background: #e0e7ff;
+    color: #1e293b;
+    margin-right: auto;
+    border-bottom-left-radius: 4px;
+  }
+
+  .chat-input {
+    display: flex;
+    padding: 10px;
+    border-top: 1px solid #e5e7eb;
+    background: white;
+  }
+
+  .chat-input input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #cbd5e1;
+    font-size: 14px;
+  }
+
+  .chat-input button {
+    margin-left: 8px;
+    padding: 10px 14px;
+    background: #4f46e5;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+
+  .chat-input button:hover {
+    background: #4338ca;
+  }
+
+  .footer {
+    text-align: center;
+    font-size: 11px;
+    color: #94a3b8;
+    padding: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="chat-container">
+  <div class="chat-header">
+    Business Insights Chatbot
+    <span>AI-style business guidance</span>
+  </div>
+
+  <div class="chat-box" id="chatBox">
+    <div class="message bot">Hello! Ask me any business-related question.</div>
+  </div>
+
+  <div class="chat-input">
+    <input id="userInput" placeholder="Type your business question...">
+    <button onclick="sendMessage()">Send</button>
+  </div>
+
+  <div class="footer">Simulated AI chatbot for learning</div>
+</div>
+
+
+<script>
+  function sendMessage() {
+    const input = document.getElementById("userInput");
+    const chatBox = document.getElementById("chatBox");
+    const question = input.value.trim().toLowerCase();
+
+    if (!question) return;
+
+    // Show user message
+    chatBox.innerHTML += `<div class="message user">${input.value}</div>`;
+
+    let reply = "";
+
+    if (question.includes("profit") || question.includes("sales")) {
+      reply =
+        "To increase profit, businesses should focus on improving product quality, optimizing pricing strategies, and expanding their customer base. Reducing unnecessary expenses and increasing operational efficiency also plays a key role in boosting overall profitability.";
+    } 
+    else if (question.includes("loss") || question.includes("risk")) {
+      reply =
+        "To avoid losses, businesses should carefully monitor expenses, plan budgets effectively, and analyze market risks regularly. Maintaining emergency funds and making data-driven decisions can help reduce financial uncertainty.";
+    } 
+    else if (question.includes("marketing")) {
+      reply =
+        "Effective marketing strategies include using digital platforms, understanding customer needs, and building a strong brand presence. Consistent messaging and targeted advertising can significantly improve business visibility and growth.";
+    } 
+    else if (question.includes("customer")) {
+      reply =
+        "Customer satisfaction is essential for business success. Providing quality products, responsive support, and personalized experiences helps build trust and long-term customer loyalty.";
+    } 
+    else {
+      reply =
+        "Successful businesses focus on clear goals, continuous improvement, and smart decision-making. Regular analysis of performance and adapting to market trends helps businesses remain competitive.";
+    }
+
+    // Bot reply with small delay
+    setTimeout(() => {
+      chatBox.innerHTML += `<div class="message bot">${reply}</div>`;
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }, 500);
+
+    input.value = "";
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+</script>
+
+
+</body>
+</html>
